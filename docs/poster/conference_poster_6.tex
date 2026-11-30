@@ -1,0 +1,401 @@
+\documentclass[portrait,a0]{a0poster}
+
+\usepackage{fontspec}
+\usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[margin=3.2cm,top=2.8cm,bottom=2.6cm]{geometry}
+% la clase a0poster del proyecto mueve la hoja 1in; se regresa a cero
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\graphicspath{{figuras/}}
+
+\setmainfont{LibreCaslonText}[Path=fuentes/,Extension=.ttf,
+  UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold]
+\newfontfamily\display{LibreCaslonDisplay-Regular.ttf}[Path=fuentes/]
+\newfontfamily\portada{BodoniModa-Bold.ttf}[Path=fuentes/]
+\newfontfamily\rotulo{InstrumentSans.ttf}[Path=fuentes/]
+
+\definecolor{papel}{HTML}{FFFFFF}
+\definecolor{papelhondo}{HTML}{F5EEE0}
+\definecolor{tierra}{HTML}{4C4541}
+\definecolor{tierrasuave}{HTML}{6E655F}
+\definecolor{tinta}{HTML}{2E2A27}
+\definecolor{salvia}{HTML}{AEAC78}
+\definecolor{salviahonda}{HTML}{6F6D43}
+\definecolor{salviaoscura}{HTML}{26331C}
+\definecolor{ocre}{HTML}{F2C46A}
+\definecolor{ocrehondo}{HTML}{8C6418}
+\definecolor{Ale}{HTML}{C9C79E}\definecolor{Asa}{HTML}{AEAC78}
+\definecolor{Asc}{HTML}{6F6D43}\definecolor{Ast}{HTML}{5F5D34}
+\definecolor{Oro}{HTML}{F6D693}\definecolor{Ost}{HTML}{F2C46A}
+\definecolor{Oca}{HTML}{D9A646}\definecolor{Oen}{HTML}{8C6418}
+\definecolor{Pla}{HTML}{4C4541}\definecolor{Yfi}{HTML}{766A63}
+
+\pagecolor{papel}
+\color{black}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35cm}
+\setlist{itemsep=0.12cm,topsep=0.15cm,leftmargin=1.2cm,label={\color{salviahonda}\textbullet}}
+
+\newcommand{\seccion}[1]{%
+  \vspace{0.2cm}{\fontsize{56}{62}\selectfont\display\color{black}#1\par}
+  \vspace{0.15cm}{\color{tierra!25}\rule{\linewidth}{1.5pt}}\par\vspace{0.25cm}}
+\newcommand{\subseccion}[1]{\vspace{0.3cm}{\large\bfseries\color{black}#1\par}\vspace{0.1cm}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{0.25cm}\setlength{\belowdisplayskip}{0.35cm}}
+% Pie de figura en Instrument Sans
+\newcommand{\pie}[1]{\par\vspace{0.2cm}{\rotulo\small\color{black}#1\par}}
+% Símbolo + descripción
+\newcommand{\simb}[2]{\makebox[4.4cm][l]{#1}\parbox[t]{\dimexpr\linewidth-4.4cm\relax}{#2}\par\vspace{0.08cm}}
+% Cifra protagonista
+\newcommand{\cifra}[2]{\begin{minipage}[t]{0.47\linewidth}
+  {\fontsize{80}{84}\selectfont\display\color{black}#1\par}\vspace{0.1cm}
+  {\small\color{black}#2\par}\end{minipage}}
+% Banda de etapa (como en la presentación)
+\newcommand{\banda}[3]{\noindent\colorbox{#1}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{%
+  \rule[-0.6cm]{0pt}{2.1cm}\hspace{0.5cm}{\fontsize{50}{56}\selectfont\color{white}\bfseries #2\quad\display #3}}}}
+% Recuadro beige
+\newcommand{\recuadro}[1]{\noindent\colorbox{papelhondo}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+  \vspace{0.3cm}\hspace{0.6cm}\begin{minipage}{\dimexpr\linewidth-1.2cm\relax}#1\end{minipage}\vspace{0.3cm}\end{minipage}}}
+% Etiqueta pequeña dentro de una etapa
+\newcommand{\etiqueta}[1]{\vspace{0.5cm}{\large\bfseries #1\par}\vspace{0.15cm}}
+% Hexágono con abreviatura (texto claro sobre rellenos oscuros)
+\tikzset{hx/.style={regular polygon,regular polygon sides=6,minimum size=2.7cm,inner sep=0pt,
+  shape border rotate=30,draw=tierrasuave,line width=1pt,font=\rotulo\small}}
+\pgfplotsset{poster/.style={axis lines=left,axis line style={tierrasuave,line width=1pt},
+  tick style={tierrasuave},tick label style={font=\rotulo\small,text=black},
+  label style={font=\rotulo\small,text=black},/pgf/number format/assume math mode=true,every axis plot/.append style={line join=round}}}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.84\linewidth}
+  {\raggedright\fontsize{54}{66}\selectfont\bfseries\color{black}
+  Diseño de mosaicos para la reforestación de un semidesierto
+  minimizando la competencia entre especies bajo incertidumbre\par}
+  \vspace{0.6cm}
+  {\Large Irasema Álvarez Treviño, Andrea Estefanía de la Peña Contreras, Ángel Eduardo
+  Luna Leija y Carolina Sarahí Sánchez Meneses\par}
+  \vspace{0.25cm}
+  {\large Asesora: Dra.~Yadira Isabel Silva Soto \quad·\quad
+  Instituto Tecnológico y de Estudios Superiores de Monterrey\par}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.13\linewidth}
+  \raggedleft\includegraphics[width=\linewidth]{logo_tec.png}
+\end{minipage}
+
+\vspace{0.5cm}
+{\color{tierra}\rule{\linewidth}{3pt}}
+
+\vfill
+
+% Resumen + cifras
+\noindent
+\begin{minipage}[t]{0.555\linewidth}
+\seccion{Resumen}
+Se requiere reforestar 183 ha de matorral semidesértico en un terreno dividido en 30 polígonos, con 10 especies nativas y
+una meta de 658 plantas/ha. Se desconoce cuántas plantas ya existen y cuántas nuevas sobrevivirán. La
+compra de plantas se formula como un programa estocástico  y, mediante una simulación de
+Monte Carlo, se elige la compra más barata que cumple la meta con 95\,\% de probabilidad. Un algoritmo
+memético con búsqueda tabú acomoda las especies al tresbolillo minimizando la competencia entre
+vecinas.
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{1.4cm}
+\colorbox{papelhondo}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{0.6cm}
+\hspace{0.5cm}\begin{minipage}{\dimexpr\linewidth-1cm\relax}
+\cifra{\$14,496}{por hectárea es el presupuesto mínimo para cumplir con 95\,\%. Hay \$12,500.}\hfill
+\cifra{108,680}{plantas a comprar en los 30 polígonos (594/ha).}\\[0.7cm]
+\cifra{−16\,\%}{de competencia entre vecinas frente a sembrar al azar.}\hfill
+\cifra{$\le$\,4.5\,\%}{de distancia al óptimo, probada con un modelo entero.}
+\end{minipage}
+\vspace{0.6cm}
+\end{minipage}}
+\end{minipage}
+
+\vfill
+
+% Introducción + objetivo
+\noindent
+\begin{minipage}[t]{0.555\linewidth}
+\seccion{Introducción}
+En el semidesierto potosino cada planta que muere es dinero y tiempo perdidos. El objetivo es 
+reforestar 30 polígonos de la Línea de Transmisión Dominica-Charcas, en matorral degradado por
+sobrepastoreo, con agaves, nopales, mezquite y yuca. Hoy la compra se decide a ojo y la siembra sigue
+un orden fijo. La supervivencia es incierta (82--96\,\%), no se sabe cuántas plantas existen, por lo que 
+la compra de especies es un problema estocástico [1]; el acomodo es una coloración de grafos con penalización, el cual es un problema NP-difícil [4].
+
+\seccion{Supuestos}
+\begin{itemize}
+  \item Existentes al azar, $E_{is}\sim\text{Poisson}(\lambda_sA_i)$, y supervivencia independiente,
+        $S_{is}(x)\sim\text{Bin}(x,q_s)$.
+  \item Horizonte de un año, existentes que no mueren y competencia solo entre las seis vecinas del
+        tresbolillo ($d\approx4.19$ m).
+\end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.4\linewidth}
+\seccion{Objetivo}
+\begin{minipage}[t]{0.6\linewidth}
+\vspace{0pt}
+Determinar cuántas plantas de cada especie comprar en cada polígono, al menor costo y cumpliendo con la demanda de 
+658 plantas/ha con probabilidad de al menos 95\,\%, y una clave de plantación que minimice la
+competencia entre plantas vecinas.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0.2cm}\centering
+\begin{tikzpicture}
+  \node[hx,fill=Pla,text=white] at (0,0) {Pla};
+  \foreach \ang/\c/\tc in {0/Asa/black,60/Ost/black,120/Asa/black,180/Oro/black,240/Oca/black,300/Ast/white}
+    \node[hx,fill=\c,text=\tc] at (\ang:2.34) {\c};
+\end{tikzpicture}\\[0.2cm]
+{\rotulo\small seis vecinas por planta}
+\end{minipage}
+\end{minipage}
+
+\vfill
+
+% desc. del problema
+\seccion{Descripción del problema}
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[
+    caja/.style={draw=tierra,line width=1.5pt,rounded corners=5pt,fill=white,
+                 minimum width=11cm,minimum height=11.4cm,anchor=north},
+    txt/.style={anchor=north,text width=10.1cm,align=left,font=\small},
+    sale/.style={anchor=south,text width=10.1cm,align=left,font=\small\bfseries},
+    tit/.style={anchor=north,text width=10.1cm,align=left,font=\bfseries},
+    flecha/.style={-{Stealth[length=7mm]},line width=3pt,tierrasuave},
+    banda/.style={rounded corners=4pt,minimum height=1.5cm,anchor=south west,text=white,font=\large}]
+  \def\w{11}\def\dx{13.34}
+  % ---- bandas de etapa ----
+  \node[banda,fill=tierrasuave,minimum width=11cm] at (0,0.35) {\textbf{Insumos}};
+  \node[banda,fill=tierra,minimum width=24.34cm] at (\dx,0.35)
+       {\textbf{Etapa 1}\quad{\display ¿cuánto comprar?}};
+  \node[banda,fill=salviahonda,minimum width=37.68cm] at ({3*\dx},0.35)
+       {\textbf{Etapa 2}\quad{\display ¿dónde sembrar?}};
+  % ---- cajas ----
+  \foreach \k in {0,...,5} \node[caja] (c\k) at ({\w/2+\k*\dx},0) {};
+  \foreach \k in {0,...,4} \draw[flecha] ($(c\k.east)+(0.15,0)$) -- ($(c\the\numexpr\k+1\relax.west)+(-0.15,0)$);
+  % 1. polígonos
+  \begin{scope}[shift={({\w/2},-2.3)}]
+    \foreach \i/\c in {0/Ale,1/Asa,2/Asc,3/Oro,4/Ost,5/Oca}
+      \fill[\c,draw=tierrasuave,line width=0.8pt] ({-2.7+1.8*mod(\i,3)},{-1.3+1.4*floor(\i/3)}) rectangle ++(1.6,1.2);
+  \end{scope}
+  % 2. histograma Monte Carlo con corte al 95 %
+  \begin{scope}[shift={({\w/2+\dx},-2.3)}]
+    \foreach \x/\hh in {0/0.4,1/1.0,2/1.9,3/2.6,4/2.1,5/1.2,6/0.6,7/0.25}
+      \fill[Ost,draw=ocrehondo,line width=0.8pt] ({-2.8+0.7*\x},-1.4) rectangle ++(0.6,\hh);
+    \draw[ocrehondo,line width=2pt,dashed] (1.55,-1.6) -- ++(0,3.0);
+    \node[font=\rotulo\footnotesize,anchor=west] at (1.6,1.15) {95\,\%};
+  \end{scope}
+  % 3. mochila: metas elegidas
+  \begin{scope}[shift={({\w/2+2*\dx},-2.3)}]
+    \foreach \x/\hh/\c in {0/2.4/Asa,1/1.0/Ale,2/1.4/Oro,3/1.2/Ost,4/1.6/Pla,5/0.7/Yfi}
+      \fill[\c,draw=tierrasuave,line width=0.8pt] ({-2.7+0.95*\x},-1.4) rectangle ++(0.8,\hh);
+    \draw[tierra,line width=1.5pt] (-2.9,-1.4) -- (3.0,-1.4);
+  \end{scope}
+  % 4. mosaico de 52 posiciones
+  \begin{scope}[shift={({\w/2+3*\dx},-2.3)}]
+    \foreach \i in {0,...,6} \foreach \j in {0,...,3}
+      \fill[salvia,draw=tierrasuave,line width=0.6pt] ({-3.1+0.92*\i+0.46*mod(\j,2)},{-1.35+0.85*\j}) circle (0.38);
+  \end{scope}
+  % 5. intercambio tabú
+  \begin{scope}[shift={({\w/2+4*\dx},-2.3)}]
+    \foreach \c [count=\k from 0] in {Asa,Pla,Ost,Asa,Oro,Asa,Ast,Pla} {
+      \pgfmathsetmacro{\px}{-2.0+1.15*mod(\k,4)+0.57*floor(\k/4)}
+      \pgfmathsetmacro{\py}{-0.2-1.1*floor(\k/4)}
+      \fill[\c,draw=tierrasuave,line width=0.6pt] (\px,\py) circle (0.45);}
+    \draw[ocrehondo,line width=2.5pt] (-2.0,-0.2) circle (0.6);
+    \draw[ocrehondo,line width=2.5pt] (0.3,-0.2) circle (0.6);
+    \draw[{Stealth[length=5mm]}-{Stealth[length=5mm]},line width=2.5pt,ocrehondo] (-2.0,0.5) to[bend left=55] (0.3,0.5);
+  \end{scope}
+  % 6. validación: memético contra cota
+  \begin{scope}[shift={({\w/2+5*\dx},-2.3)}]
+    \draw[tierrasuave,line width=1.5pt] (-2.9,-1.4) -- ++(5.8,0);
+    \fill[white,draw=tierrasuave,line width=1.2pt] (-2.4,-1.4) rectangle ++(1.3,2.8);
+    \fill[salviahonda] (-0.65,-1.4) rectangle ++(1.3,2.3);
+    \fill[tierra] (1.1,-1.4) rectangle ++(1.3,2.2);
+    \node[font=\rotulo\footnotesize] at (-1.75,1.75) {azar};
+    \node[font=\rotulo\footnotesize] at (0,1.25) {mem.};
+    \node[font=\rotulo\footnotesize] at (1.75,1.15) {cota};
+  \end{scope}
+  % ---- textos ----
+  \foreach \k/\t/\d/\o in {
+    0/{1. Datos }/{30 polígonos (183 ha) y 10 especies con costo $c_s$, supervivencia $q_s$ y existentes $\lambda_s$.}/{meta de\\ 658 plantas/ha},
+    1/{2. Monte Carlo}/{10,000 escenarios de existentes (Poisson) y sobrevivientes (Binomial).}/{compra mínima\\ $x^*(n)$ al 95\,\%},
+    2/{3. Mochila}/{Una meta por especie ($\pm10$\,\% del plan) que sume 658/ha al menor costo.}/{108,680 plantas\\ y \$14,496/ha},
+    3/{4. Mosaico}/{La compra de cada polígono se reparte en 52 posiciones al tresbolillo.}/{6 claves para\\ 30 polígonos},
+    4/{5. Memético + tabú}/{Intercambia dos plantas de lugar si así baja la competencia $W$ entre vecinas.}/{16\,\% menos\\ competencia},
+    5/{6. Validación}/{Un modelo entero (HiGHS, 300 s) da una cota inferior de la competencia.}/{a no más de 4.5\,\%\\ del óptimo}} {
+    \node[tit] at ($(c\k.north)+(0,-4.5)$) {\t};
+    \node[txt] at ($(c\k.north)+(0,-5.6)$) {\d};
+    \draw[ocre,line width=1.5pt] ($(c\k.south west)+(0.45,2.45)$) -- ($(c\k.south east)+(-0.45,2.45)$);
+    \node[sale] at ($(c\k.south)+(0,0.35)$) {\o};
+  }
+\end{tikzpicture}
+\end{center}
+
+\vfill
+
+% Modelo matemático
+\vspace{0.3cm}
+\noindent\colorbox{papelhondo}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{0.35cm}
+\hspace{1cm}\begin{minipage}{\dimexpr\linewidth-2cm\relax}
+{\fontsize{64}{70}\selectfont\display\color{black}Modelo matemático\par}
+\vspace{0.2cm}{\color{tierra!35}\rule{\linewidth}{1.5pt}}\par\vspace{0.3cm}
+
+% Conjuntos, parámetros y variables en tres columnas
+{\small
+\begin{minipage}[t]{0.27\linewidth}
+\subseccion{Conjuntos}
+\simb{$\mathcal{S}$}{10 especies ($s,a,b$)}
+\simb{$i$}{30 polígonos, área $A_i$ (ha)}
+\simb{$G=(V,\mathcal{E})$}{mosaico de 52 posiciones}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\subseccion{Parámetros}
+\simb{$n_s^0,\ c_s$}{plan ($\sum_s n_s^0=658$/ha) y costo por planta}
+\simb{$q_s,\ \lambda_s$}{supervivencia y densidad de existentes}
+\simb{$B,\theta,\delta,\alpha$}{presupuesto (\$12,500/ha), logística, margen y riesgo}
+\simb{$W_{ab}$}{competencia entre especies vecinas}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}
+\subseccion{Variables}
+\simb{$n_{is},\ x_{is}$}{meta y compra (enteras)}
+\simb{$y_{vs}$}{1 si la posición $v$ recibe la especie $s$}
+\simb{$z_{uvab}$}{producto $y_{ua}\,y_{vb}$}
+\simb{$E_{is},\ S_{is}$}{existentes y sobrevivientes (aleatorias)}
+\end{minipage}}
+
+\vspace{0.5cm}
+% Etapa 1 y 2
+\begin{minipage}[t]{0.485\linewidth}
+\colorbox{tierra}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{\rule[-0.5cm]{0pt}{1.6cm}\hspace{0.4cm}%
+  {\LARGE\color{white}\textbf{Etapa 1}\quad\display ¿cuánto comprar?}}}
+\vspace{-0.4cm}
+
+{\large
+\begin{align*}
+\min_{n,x}\ & (1+\theta)\textstyle\sum_s c_s x_{is}+\sum_s c_s^R\,\mathbb{E}\big[(n_{is}-E_{is}-S_{is})^+\big]\\[0.2cm]
+\text{s.a.}\ & \textstyle\sum_s n_{is}=658\,A_i && \text{\normalsize densidad}\\
+& |n_{is}-n_s^0A_i|\le\delta\,n_s^0A_i && \text{\normalsize margen}\\
+& (1+\theta)\textstyle\sum_s c_s x_{is}\le B\,A_i && \text{\normalsize presupuesto}\\
+& \mathbb{P}\big(E_{is}+S_{is}(x_{is})\ge n_{is}\big)\ge 1-\alpha && \text{\normalsize\bfseries probabilidad}
+\end{align*}}
+La restricción de probabilidad se estima con Monte Carlo [2, 3].
+\end{minipage}\hfill
+{\color{tierra!25}\vrule width 1.5pt}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\colorbox{salviahonda}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{\rule[-0.5cm]{0pt}{1.6cm}\hspace{0.4cm}%
+  {\LARGE\color{white}\textbf{Etapa 2}\quad\display ¿dónde sembrar?}}}
+\vspace{-0.4cm}
+
+{\large
+\begin{align*}
+\min\ & \textstyle\sum_{(u,v)\in\mathcal{E}}\ \sum_{a,b\in\mathcal{S}} W_{ab}\,z_{uvab}\\[0.2cm]
+\text{s.a.}\ & \textstyle\sum_s y_{vs}=1 && \text{\normalsize una especie por posición}\\
+& \textstyle\sum_v y_{vs}=m_s && \text{\normalsize composición de la etapa 1}\\
+& \textstyle\sum_b z_{uvab}=y_{ua},\ \ \sum_a z_{uvab}=y_{vb} && \text{\normalsize linealización}
+\end{align*}}
+$W_{ab}$: copa, raíces y efecto nodriza del mezquite [7]; memético con tabú [5, 6].
+\end{minipage}
+\end{minipage}
+\vspace{0.35cm}
+\end{minipage}}
+
+\vfill
+
+% Experimentación y resultados
+\seccion{Experimentación y resultados}
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+{\large\bfseries Ningún polígono cabe en \$12,500 por hectárea\par}
+\vspace{0.2cm}
+\begin{tikzpicture}
+\begin{axis}[poster,scale only axis,width=0.84\linewidth,height=5cm,xmode=log,scaled y ticks=false,
+    xtick={0.01,0.02,0.05,0.1,0.2,0.5},xticklabels={1\,\%,2\,\%,5\,\%,10\,\%,20\,\%,50\,\%},
+    ymin=12000,ymax=15400,ytick={12000,13000,14000,15000},
+    yticklabels={{\$12,000},{\$13,000},{\$14,000},{\$15,000}},
+    xlabel={riesgo admisible $\alpha$ (escala logarítmica)},enlarge x limits=0.03]
+  \addplot[draw=none,fill=ocre,fill opacity=0.35,forget plot] coordinates
+    {(0.01,12500)(0.01,14664)(0.02,14596)(0.05,14496)(0.10,14408)(0.20,14305)(0.30,14233)(0.50,14117)(0.50,12500)} -- cycle;
+  \addplot[tierra,line width=2.5pt,mark=*,mark size=4.5pt,mark options={fill=tierra}] coordinates
+    {(0.01,14664)(0.02,14596)(0.05,14496)(0.10,14408)(0.20,14305)(0.30,14233)(0.50,14117)};
+  \addplot[ocrehondo,dashed,line width=2.5pt,domain=0.01:0.5] {12500};
+  \node[font=\rotulo\small,anchor=south east,fill=ocre!35!white,inner sep=2pt] at (axis cs:0.48,12580) {presupuesto disponible: \$12,500/ha};
+  \node[font=\rotulo\small,anchor=south] at (axis cs:0.05,14560) {\$14,496 con $\alpha=5$\,\%};
+  \node[font=\rotulo\small] at (axis cs:0.07,13550) {faltan \$1,996 por hectárea};
+\end{axis}
+\end{tikzpicture}
+\pie{Presupuesto mínimo $B^*(\alpha)$ ponderado por superficie. Aceptar 50 veces más riesgo solo ahorra 3.7\,\%.}
+\end{minipage}%
+\hfill
+{\color{tierra!20}\vrule width 1.5pt}%
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+{\large\bfseries El memético llega al mejor valor conocido en las seis claves\par}
+\vspace{0.2cm}
+\begin{tikzpicture}
+\begin{axis}[poster,scale only axis,width=0.76\linewidth,height=5.2cm,xbar=1pt,bar width=0.25cm,
+    xmin=60,xmax=100,xtick={60,70,80,90,100},ytick={1,...,6},
+    yticklabels={clave 1 (18),clave 2 (5),clave 3 (1),clave 4 (1),clave 5 (4),clave 6 (1)},
+    y dir=reverse,xlabel={competencia total del mosaico (menos es mejor)},enlarge y limits=0.12,
+    legend style={font=\rotulo\small,at={(0.5,1.02)},anchor=south,legend columns=3,reverse legend,
+      draw=none,fill=none,/tikz/every even column/.append style={column sep=0.8cm}}]
+  \addplot[fill=tierra,draw=tierra] coordinates
+    {(74.70,1)(74.27,2)(78.25,3)(73.55,4)(73.71,5)(78.82,6)};
+  \addplot[fill=salviahonda,draw=salviahonda] coordinates
+    {(78.18,1)(77.37,2)(81.29,3)(76.77,4)(76.80,5)(81.85,6)};
+  \addplot[fill=white,draw=tierrasuave,line width=1.2pt] coordinates
+    {(93.34,1)(92.37,2)(95.09,3)(91.74,4)(91.73,5)(95.90,6)};
+  \legend{cota inferior del exacto,memético,azar (esperado)}
+\end{axis}
+\end{tikzpicture}
+\pie{Mejor de 30 corridas del memético; cota del modelo entero en 300 s. Entre paréntesis, polígonos por clave.}
+\end{minipage}
+
+\vfill
+
+% Conclusiones y trabajo futuro
+\seccion{Conclusiones y trabajo futuro}
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\begin{itemize}
+  \item Con \$12,500/ha ningún polígono cumple la meta: falta el déficit de plantas, no el margen de seguridad.
+  \item Sobreplantar 10\,\% (594 plantas/ha) basta para cumplir con 95\,\% de probabilidad.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\begin{itemize}
+  \item Seis claves cubren los 30 polígonos, a no más de 4.5\,\% del óptimo.
+  \item A futuro: varios años con una cadena de Markov y calibrar $W$ con datos de campo.
+\end{itemize}
+\end{minipage}
+
+\vfill
+
+% Referencias
+{\color{tierra!25}\rule{\linewidth}{1.5pt}}\par
+{\small \textbf{Referencias.}
+[1] Charnes y Cooper (1959), Manag. Sci. 6(1), 73--79.
+[2] Ross (2013), \emph{Simulation}, 5a ed., Academic Press.
+[3] Kleywegt, Shapiro y Homem-de-Mello (2002), SIAM J. Optim. 12(2), 479--502.
+[4] Eisenblätter, Grötschel y Koster (2002), Discuss. Math. Graph Theory 22, 51--88.
+[5] Galinier y Hao (1999), J. Comb. Optim. 3(4), 379--397.
+[6] Glover (1989), ORSA J. Comput. 1(3), 190--206.
+[7] Padilla y Pugnaire (2006), Front. Ecol. Environ. 4(4), 196--202.\par}
+
+\end{document}
